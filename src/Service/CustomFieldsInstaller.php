@@ -72,4 +72,18 @@ class CustomFieldsInstaller
 
         return $this->customFieldSetRepository->searchIds($criteria, $context)->getIds();
     }
+
+  public function uninstall(Context $context): void
+  {
+    $criteria = new Criteria();
+    $criteria->addFilter(new EqualsFilter('name', self::CUSTOM_FIELDSET_NAME));
+
+    $customFieldSetIds = $this->customFieldSetRepository->searchIds($criteria, $context)->getIds();
+
+    if (!empty($customFieldSetIds)) {
+      $this->customFieldSetRepository->delete(array_map(function (string $id) {
+        return ['id' => $id];
+      }, $customFieldSetIds), $context);
+    }
+  }
 }

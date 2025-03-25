@@ -27,7 +27,8 @@ class AcademyProductCustomField extends Plugin
             return;
         }
 
-        // Remove or deactivate the data created by the plugin
+      $this->getCustomFieldsInstaller()->uninstall($uninstallContext->getContext());
+
     }
 
     public function activate(ActivateContext $activateContext): void
@@ -57,7 +58,7 @@ class AcademyProductCustomField extends Plugin
     {
     }
 
-    private function getCustomFieldsInstaller(): CustomFieldsInstaller
+    private function getCustomFieldsInstaller(): object
     {
         if ($this->container->has(CustomFieldsInstaller::class)) {
             return $this->container->get(CustomFieldsInstaller::class);
