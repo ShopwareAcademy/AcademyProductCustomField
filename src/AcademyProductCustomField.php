@@ -2,21 +2,19 @@
 
 namespace Academy;
 
+use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Plugin;
-use Shopware\Core\Framework\Plugin\Context\ActivateContext;
-use Shopware\Core\Framework\Plugin\Context\DeactivateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
-use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Academy\Service\CustomFieldsInstaller;
 
 class AcademyProductCustomField extends Plugin
 {
     public function install(InstallContext $installContext): void
     {
-        // Do stuff such as creating a new payment method
+        parent::install($installContext);
 
-        $this->getCustomFieldsInstaller()->install($installContext->getContext());
+        $this->installCustomFields($installContext->getContext());
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
@@ -27,46 +25,24 @@ class AcademyProductCustomField extends Plugin
             return;
         }
 
-      $this->getCustomFieldsInstaller()->uninstall($uninstallContext->getContext());
-
+        $this->uninstallCustomFields($uninstallContext->getContext());
     }
 
-    public function activate(ActivateContext $activateContext): void
+    private function installCustomFields(Context $context): void
     {
-        // Activate entities, such as a new payment method
-        // Or create new entities here, because now your plugin is installed and active for sure
-
-        $this->getCustomFieldsInstaller()->addRelations($activateContext->getContext());
-    }
-
-    public function deactivate(DeactivateContext $deactivateContext): void
-    {
-        // Deactivate entities, such as a new payment method
-        // Or remove previously created entities
-    }
-
-    public function update(UpdateContext $updateContext): void
-    {
-        // Update necessary stuff, mostly non-database related
-    }
-
-    public function postInstall(InstallContext $installContext): void
-    {
-    }
-
-    public function postUpdate(UpdateContext $updateContext): void
-    {
-    }
-
-    private function getCustomFieldsInstaller(): object
-    {
-        if ($this->container->has(CustomFieldsInstaller::class)) {
-            return $this->container->get(CustomFieldsInstaller::class);
-        }
-
-        return new CustomFieldsInstaller(
-            $this->container->get('custom_field_set.repository'),
-            $this->container->get('custom_field_set_relation.repository')
+        $customFieldsInstaller = new CustomFieldsInstaller(
+            $this->container->get('custom_field_set.repository')
         );
+
+        $customFieldsInstaller->install($context);
+    }
+
+    private function uninstallCustomFields(Context $context): void
+    {
+        $customFieldsInstaller = new CustomFieldsInstaller(
+            $this->container->get('custom_field_set.repository')
+        );
+
+        $customFieldsInstaller->uninstall($context);
     }
 }
