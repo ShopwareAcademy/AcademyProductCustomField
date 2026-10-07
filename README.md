@@ -24,12 +24,30 @@ Tested for **Shopware 6.7.15.0**.
 
 Run the following commands to install the plugin:
 
+**Shopware CLI:**
+
+```bash
+shopware-cli project console plugin:refresh
+shopware-cli project console plugin:install AcademyProductCustomField --activate --clearCache
+```
+
+**Direct Shopware Console:**
+
 ```bash
 bin/console plugin:refresh
 bin/console plugin:install AcademyProductCustomField --activate --clearCache
 ```
 
 If necessary, install the plugin assets and clear the cache:
+
+**Shopware CLI:**
+
+```bash
+shopware-cli project console assets:install
+shopware-cli project console cache:clear
+```
+
+**Direct Shopware Console:**
 
 ```bash
 bin/console assets:install
