@@ -4,15 +4,21 @@ This plugin is part of the **Backend Development Essentials** learning path of t
 
 It demonstrates how to:
 
-- Add a boolean custom field to the product entity during plugin installation.
-- Remove the custom field again during plugin uninstallation when user data is not kept.
+- Define a Boolean product custom field declaratively in `custom-fields.xml`.
+- Let the Shopware plugin lifecycle create, update, and remove the plugin-owned field definition.
 - Render product custom field data in the storefront using Twig.
 - Add and reference a public plugin asset from the storefront.
 - Show a cargo truck icon on the product detail page when the custom field is set to true.
 
 ![Product detail page with custom field](src/Resources/public/images/demo-pdp-cargo.jpg)
 
-Tested for **Shopware 6.7**
+## Shopware Version and Configuration Format
+
+The `main` branch uses `src/Resources/config/custom-fields.xml`, the format generated for example custom field sets by Shopware 6.7.13.0 and newer.
+
+The tag [`pre-6.7.13-php-custom-field-installer`](https://github.com/ShopwareAcademy/AcademyProductCustomField/tree/pre-6.7.13-php-custom-field-installer) preserves the previous imperative PHP implementation with `CustomFieldsInstaller`.
+
+Tested for **Shopware 6.7.15.0**.
 
 ## Install
 
@@ -23,11 +29,10 @@ bin/console plugin:refresh
 bin/console plugin:install AcademyProductCustomField --activate --clearCache
 ```
 
-Install plugin assets and rebuild the storefront theme:
+If necessary, install the plugin assets and clear the cache:
 
 ```bash
 bin/console assets:install
-bin/console theme:compile
 bin/console cache:clear
 ```
 
